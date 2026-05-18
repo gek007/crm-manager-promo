@@ -411,7 +411,24 @@ def draw_frame(i: int) -> Image.Image:
 
     elif t < 18:
         p = ease_in_out((t - 12) / 6)
-        draw_phone(frame, SCREENS["cost"], 250, 690, 760, angle=-7 + math.sin(t * 2) * 1.2)
+        transition = ease_in_out(min(1.0, (t - 12) / 1.2))
+        if transition < 1.0:
+            draw_phone(
+                frame,
+                SCREENS["dashboard"],
+                int(lerp(WIDTH // 2, 200, transition)),
+                int(lerp(690, 650, transition)),
+                int(lerp(790, 540, transition)),
+                angle=lerp(-3, -12, transition),
+            )
+        draw_phone(
+            frame,
+            SCREENS["cost"],
+            int(lerp(WIDTH - 10, 250, transition)),
+            int(lerp(760, 690, transition)),
+            int(lerp(540, 760, transition)),
+            angle=lerp(12, -7, transition),
+        )
         draw_ring(frame, 535, 595, 102, max(0.04, p))
         text_center(draw, 112, "KNOW YOUR MARGINS.", FONT_HEAD, GOLD)
         draw.text((482, 760), "Labor", font=FONT_SMALL, fill=VIOLET)
@@ -421,9 +438,24 @@ def draw_frame(i: int) -> Image.Image:
 
     elif t < 22:
         p = ease_in_out((t - 18) / 4)
-        screen = SCREENS["projects"] if p < 0.52 else SCREENS["safety"]
-        angle = lerp(12, -10, p)
-        draw_phone(frame, screen, WIDTH // 2, 705, 760, angle=angle)
+        transition = ease_in_out(min(1.0, (t - 18) / 1.35))
+        if transition < 1.0:
+            draw_phone(
+                frame,
+                SCREENS["projects"],
+                int(lerp(WIDTH // 2, 210, transition)),
+                int(lerp(705, 660, transition)),
+                int(lerp(760, 520, transition)),
+                angle=lerp(12, -14, transition),
+            )
+        draw_phone(
+            frame,
+            SCREENS["safety"],
+            int(lerp(WIDTH - 20, WIDTH // 2, transition)),
+            int(lerp(760, 705, transition)),
+            int(lerp(520, 760, transition)),
+            angle=lerp(12, -10, transition),
+        )
         draw_shield(frame, 548, 555, 0.75 + p * 0.28, int(220 * (1 - abs(p - 0.5))))
         text_center(draw, 96, "100% LOCAL.", FONT_MED, GOLD)
         text_center(draw, 140, "0% CLOUD FEES.", FONT_MED, GOLD)
@@ -432,7 +464,24 @@ def draw_frame(i: int) -> Image.Image:
 
     else:
         p = ease_out_cubic((t - 22) / 3)
-        draw_phone(frame, SCREENS["dashboard"], WIDTH // 2, int(645 - 28 * math.sin(p * math.pi)), 720, angle=lerp(8, 0, p))
+        transition = ease_in_out(min(1.0, (t - 22) / 1.0))
+        if transition < 1.0:
+            draw_phone(
+                frame,
+                SCREENS["safety"],
+                int(lerp(WIDTH // 2, WIDTH - 140, transition)),
+                int(lerp(705, 650, transition)),
+                int(lerp(760, 500, transition)),
+                angle=lerp(-10, 12, transition),
+            )
+        draw_phone(
+            frame,
+            SCREENS["dashboard"],
+            int(lerp(WIDTH - 20, WIDTH // 2, transition)),
+            int(lerp(760, 645, transition)),
+            int(lerp(500, 720, transition)),
+            angle=lerp(10, 0, transition),
+        )
         glow(frame, (WIDTH // 2, 610), int(280 + p * 80), GOLD, int(90 + p * 60))
         text_center(draw, 118, "TAKE CONTROL.", FONT_BLACK, GOLD)
         draw_play_button(frame, 205, 1116)
