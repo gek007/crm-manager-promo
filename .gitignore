@@ -1,0 +1,7 @@
+node_modules/
+promo-video/__pycache__/
+*.pyc
+promo-video/output/*preview*.jpg
+promo-video/output/caption-preview-4s.jpg
+promo-video/output/desk-only.jpg
+promo-video/output/img12-portrait-test.jpg

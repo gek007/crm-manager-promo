@@ -1,0 +1,13 @@
+{
+  "name": "profit-tracker-promo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "render:promo": "python promo-video/render_promo.py",
+    "render:soundtrack": "python promo-video/generate_soundtrack.py",
+    "mux:promo": "python promo-video/mux_audio.py"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.2.0"
+  }
+}
